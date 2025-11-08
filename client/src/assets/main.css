@@ -1,0 +1,24 @@
+a{
+    text-decoration: none;
+    color: black;
+}
+h1{
+    font-size: 6rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 200;
+    color:#282828;
+    text-align: left;
+    margin-left: 6.25rem;
+    margin-top: 4rem;
+    margin-bottom: 1.875rem;
+}
+p,label{
+    font-size: 1.5rem;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-weight: 200;
+    color:#282828;
+    margin-top:1rem
+}
+
+
+

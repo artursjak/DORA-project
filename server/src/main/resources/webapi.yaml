@@ -1,0 +1,708 @@
+openapi: 3.0.1
+info:
+  title: DORA API
+  description: API for the DORA project
+  version: 1.0.5
+  x-authors:
+    - Roel Bellemans
+    - Jesse Dumoulin
+    - Aaron Ballegeer
+    - Arturs Jakovlevs
+    - Bram Huylebroeck
+    - Glenn Senden
+
+servers:
+  - url: http://localhost:8080/
+    description: Local development
+# Vert.x bug:
+# Never uncommented production URL, unless for testing production environment from the local machine
+# The program will not work if the production URL is uncommented
+#  - url: https://project-2.ti.howest.be/2024-2025/group-07/
+#    description: Production
+
+paths:
+  # all user endpoints
+  /api/user/all:
+    get:
+      summary: Get all user details
+      description: Get all user details
+      operationId: getAllUsers
+      tags:
+        - User
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetUsersResponse"
+          description: Details found
+        "500":
+          description: Internal server error
+
+  /api/user/{id}:
+    get:
+      summary: Get user details by id
+      description: Get user details by id
+      operationId: getUserById
+      tags:
+        - User
+      parameters:
+        - name: id
+          in: path
+          description: User ID
+          required: true
+          schema:
+            type: string
+      responses:
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetUserByIdResponse"
+          description: User found
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+  # all item endpoints
+  /api/item:
+    post:
+      summary: Add an item to the shop
+      description: Add an item to the shop
+      operationId: addItem
+      tags:
+        - Item
+      requestBody:
+        description: Data required to add a new item
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddItemToShopRequest"
+      responses:
+        "201":
+          description: Item added successfully
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+  /api/item/all:
+    get:
+      summary: get all items
+      description: get all items
+      operationId: getItems
+      tags:
+        - Item
+      responses:
+        "200":
+          description: all items retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+        "500":
+          description: Internal server error
+
+  /api/item/{itemId}:
+    get:
+      summary: Get a item by ID
+      description: Retrieves the details of a item by its unique identifier.
+      operationId: getItemById
+      tags:
+        - Item
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          description: The ID item to retrieve
+          schema:
+            type: string
+      responses:
+        "200":
+          description: item retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetItemByIdResponse"
+        "404":
+          description: Item not found
+        "500":
+          description: Internal server error
+  /api/item/buy:
+    post:
+      summary: Buy an item
+      description: Buy an item
+      operationId: buyItem
+      tags:
+        - Item
+      requestBody:
+        description: Data required to buy an item
+        content:
+          application/json:
+            schema:
+                $ref: "#/components/schemas/PurchaseItemRequest"
+      responses:
+        "201":
+          description: Item bought successfully
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+  /api/item/sell:
+    post:
+      summary: Sell an item
+      description: Sell an item
+      operationId: sellItem
+      tags:
+        - Item
+      requestBody:
+        description: Data required to sell an item
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SellItemRequest"
+      responses:
+        "201":
+          description: Item sold successfully
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+  /api/item/{itemId}/edit:
+    put:
+      summary: edit an item
+      description: edit an item and its info by id
+      operationId: updateItem
+      tags:
+        - Item
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          description: the Id of the item we want to edit data from
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        description: Data required to edit a new item
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/editItemRequest"
+      responses:
+        "204":
+          description: item data edited successfully
+        "404":
+          description: no item found with this Id
+        "500":
+          description: Internal server error
+
+  /api/item/{itemId}/delete:
+    delete:
+      summary: delete an item
+      description: delete an item by id
+      operationId: deleteItem
+      tags:
+        - Item
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          description: The ID item to delete
+          schema:
+            type: string
+      requestBody:
+        description: data required to delete an item
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                  description: id of the deleter
+      responses:
+        "204":
+          description: item data deleted successfully
+        "404":
+          description: no item found with this Id
+        "500":
+          description: Internal server error
+
+  # all bounty endpoints
+  /api/bounty:
+    post:
+      summary: Add a new bounty
+      description: Create a new bounty with the provided details
+      operationId: addBounty
+      tags:
+        - Bounty
+      responses:
+        "201":
+          description: Bounty created successfully
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+      requestBody:
+        description: Data required to create a new bounty
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: name of the bounty
+                reward:
+                  type: number
+                  description: Reward for completing the bounty
+                amount:
+                  type: number
+                  description: Amount of the bounty available
+                issuer:
+                  type: string
+                  description: Issuer of the bounty
+                deadline:
+                  type: string
+                  description: Deadline for completing the bounty
+
+  /api/bounty/all:
+    get:
+      summary: get all bounties
+      description: get all bounties
+      operationId: getBounties
+      tags:
+        - Bounty
+      responses:
+        "200":
+          description: all bounties retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        "500":
+          description: Internal server error
+
+  /api/bounty/{bountyId}:
+    get:
+      summary: get a bounty by ID
+      description: get a bounty and its info by id
+      operationId: getBountyById
+      tags:
+        - Bounty
+      parameters:
+        - name: bountyId
+          in: path
+          required: true
+          description: the Id of the bounty we want to retrieve data from
+          schema:
+            type: string
+      responses:
+        "200":
+          description: bounty data retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+        "404":
+          description: no bounty found with this Id
+        "500":
+          description: Internal server error
+
+  /api/bounty/{bountyId}/edit:
+    put:
+      summary: edit info of a bounty
+      description: edit a bounty and its info by id
+      operationId: editBounty
+      tags:
+        - Bounty
+      parameters:
+        - name: bountyId
+          in: path
+          required: true
+          description: the Id of the bounty we want to edit data from
+          schema:
+            type: string
+      requestBody:
+        description: Data required to create a new bounty
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: name of the bounty
+                reward:
+                  type: number
+                  description: Reward for completing the bounty
+                amount:
+                  type: number
+                  description: Amount of the bounty available
+                issuer:
+                  type: string
+                  description: Issuer of the bounty
+                deadline:
+                  type: string
+                  description: Deadline for completing the bounty
+      responses:
+        "204":
+          description: bounty data edited successfully
+        "404":
+          description: no bounty found with this Id
+        "500":
+          description: Internal server error
+
+  /api/bounty/{bountyId}/claim/{userId}:
+    put:
+      summary: starts the claim process for a bounty
+      description: starts the claim process for a bounty by giving the bounty a new status
+      operationId: claimBounty
+      tags:
+        - Bounty
+      parameters:
+        - name: bountyId
+          in: path
+          required: true
+          description: the Id of the bounty that the user wants to claim
+          schema:
+            type: string
+        - name: userId
+          in: path
+          required: true
+          description: the Id of the user that wants to claim the bounty
+          schema:
+            type: string
+      responses:
+        "204":
+          description: the claim has been requested
+        "404":
+          description: unable to request the claim
+        "500":
+          description: Internal server error
+
+  /api/bounty/{bountyId}/approve:
+    put:
+      summary: approves or denies the claim of a bounty
+      description: approves or denies the claim of a bounty by an authorized admin user
+      operationId: approveBounty
+      tags:
+        - Bounty
+      parameters:
+        - name: bountyId
+          in: path
+          required: true
+          description: the Id of the bounty that needs to be approved
+          schema:
+            type: string
+      requestBody:
+        description: the ID of the admin user and whether or not he approves the claim
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                adminId:
+                  description: Id of the admin user
+                  type: string
+                approval:
+                  description: the approval or deny of the bounty
+                  type: boolean
+      responses:
+        "204":
+          description: the claim has been processed
+        "404":
+          description: unable to process the claim
+        "500":
+          description: Internal server error
+
+  /api/bounty/{bountyId}/delete:
+    delete:
+      summary: delete a bounty
+      description: delete a bounty by id
+      operationId: deleteBounty
+      tags:
+        - Bounty
+      parameters:
+        - name: bountyId
+          in: path
+          required: true
+          description: the Id of the bounty we want to delete
+          schema:
+            type: string
+      requestBody:
+        description: data required to delete a bounty
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                  description: id of the deleter
+      responses:
+        "204":
+          description: bounty data deleted successfully
+        "404":
+          description: no bounty found with this Id
+        "500":
+          description: Internal server error
+
+  # all uncategorized endpoints
+  /api/subscribe:
+    post:
+      summary: Subscribe to notifications
+      description: Subscribe to receive notifications
+      operationId: subscribe
+      tags:
+        - Notifications
+      requestBody:
+        description: Data required to subscribe to notifications
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                endpoint:
+                  type: string
+                  description: URL to receive notifications
+                keys:
+                  type: object
+                  properties:
+                    p256dh:
+                      type: string
+                      description: Public key for encryption
+                    auth:
+                      type: string
+                      description: Authentication secret
+      responses:
+        "201":
+          description: Subscription successful
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+  /api/purchase:
+    post:
+      summary: purchase an item
+      description: purchase an item
+      operationId: purchaseItem
+      tags:
+        - Shop
+      requestBody:
+        description: Data required to purchase an item
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PurchaseItemRequest"
+      responses:
+        "201":
+          description: Subscription successful
+        "400":
+          description: Invalid input or missing required fields
+        "500":
+          description: Internal server error
+
+
+
+  /api/health:
+    get:
+      summary: Health check
+      description: Check the health of the application
+      operationId: healthCheck
+      tags:
+        - Health
+      responses:
+        "200":
+          description: Application is healthy
+        "500":
+          description: Application is unhealthy
+
+
+# Make sure to create schema components for the response and request body
+
+components:
+  schemas:
+    Item:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the item
+        description:
+          type: string
+          description: Description of the item
+        price:
+          type: number
+          description: Price of the item
+        isResource:
+          type: boolean
+          description: is the item a resource or normal item
+
+    AddItemToShopRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the item
+        description:
+          type: string
+          description: Description of the item
+        price:
+          type: number
+          description: Price of the item
+        isResource:
+          type: boolean
+          description: is the item a resource or normal item
+        adminId:
+          type: string
+          description: the Id of the user that posted the item
+      required:
+        - name
+        - description
+        - price
+        - isResource
+        - adminId
+      example:
+        name: "coal"
+        description: "very good fuel my friend"
+        price: 2.20
+        isResource: true
+        adminId: "123456"
+
+    GetItemByIdResponse:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the item
+        description:
+          type: string
+          description: Description of the item
+        price:
+          type: number
+          description: Price of the item
+        isResource:
+          type: boolean
+          description: is the item a resource or normal item
+      required:
+        - name
+        - description
+        - price
+        - isResource
+      example:
+        name: "coal"
+        description: "very good fuel my friend"
+        price: 2.20
+        isResource: true
+
+    editItemRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the item
+        description:
+          type: string
+          description: Description of the item
+        price:
+          type: number
+          description: Price of the item
+        adminId:
+          type: string
+          description: the Id of the user that posted the item
+      required:
+        - name
+        - description
+        - price
+        - adminId
+      example:
+        name: "coal"
+        description: "very good fuel my friend"
+        price: 2.20
+        adminId: "123456"
+
+    GetUserByIdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+          description: User ID
+        name:
+          type: string
+          description: User name
+        IsAdmin:
+          type: boolean
+          description: Is the user an admin
+      required:
+        - id
+      example:
+        id: "123456"
+    GetUsersResponse:
+      type: array
+      items:
+        type: object
+        properties:
+          id:
+            type: string
+            description: User info
+          name:
+            type: string
+            description: User name
+          IsAdmin:
+            type: boolean
+            description: Is the user an admin
+        required:
+          - id
+        example:
+          id: "123456"
+          name: "coal"
+          description: "very good fuel my friend"
+          price: 2.20
+          isResource: true
+
+    PurchaseItemRequest:
+      type: object
+      properties:
+        itemId:
+          type: string
+          description: The ID of the item to buy
+        userId:
+          type: string
+          description: The ID of the user buying the item
+        amount:
+          type: number
+          description: The amount of the item to buy
+      required:
+        - itemId
+        - userId
+        - amount
+      example:
+        itemId: "123456"
+        userId: "123456"
+        amount: 2
+
+    SellItemRequest:
+      type: object
+      properties:
+        itemId:
+          type: string
+          description: The ID of the item to sell
+        userId:
+          type: string
+          description: The ID of the user selling the item
+        amount:
+          type: number
+          description: The amount of the item to sell
+      required:
+        - itemId
+        - userId
+        - amount
+      example:
+        itemId: "123456"
+        userId: "123456"
+        amount: 2

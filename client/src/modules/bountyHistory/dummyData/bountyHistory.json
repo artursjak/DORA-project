@@ -1,0 +1,64 @@
+{
+  "bounties": [
+    {
+      "name": "Ancient Artifact",
+      "type": "Archaeological",
+      "weight": "1.2 kg",
+      "price": "$5000"
+    },
+    {
+      "name": "Rare Mineral",
+      "type": "Geological",
+      "weight": "3.5 kg",
+      "price": "$3000"
+    },
+    {
+      "name": "Endangered Plant",
+      "type": "Botanical",
+      "weight": "0.2 kg",
+      "price": "$1500"
+    },
+    {
+      "name": "Historical Manuscript",
+      "type": "Cultural",
+      "weight": "0.5 kg",
+      "price": "$7000"
+    },
+    {
+      "name": "Exotic Animal",
+      "type": "Zoological",
+      "weight": "15 kg",
+      "price": "$10000"
+    },
+    {
+      "name": "Ancient Artifact",
+      "type": "Archaeological",
+      "weight": "1.2 kg",
+      "price": "$5000"
+    },
+    {
+      "name": "Rare Mineral",
+      "type": "Geological",
+      "weight": "3.5 kg",
+      "price": "$3000"
+    },
+    {
+      "name": "Endangered Plant",
+      "type": "Botanical",
+      "weight": "0.2 kg",
+      "price": "$1500"
+    },
+    {
+      "name": "Historical Manuscript",
+      "type": "Cultural",
+      "weight": "0.5 kg",
+      "price": "$7000"
+    },
+    {
+      "name": "Exotic Animal",
+      "type": "Zoological",
+      "weight": "15 kg",
+      "price": "$10000"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "shopItems": [
+    {
+      "id": 1,
+      "name": "Coal",
+      "type": "resource",
+      "price": "12",
+      "lastModified": "2024-11-06T13:25:34Z",
+      "description": "A black or brownish-black sedimentary rock."
+    },
+    {
+      "id": 2,
+      "name": "Iron",
+      "type": "resource",
+      "price": "8",
+      "lastModified": "2024-11-05T09:50:12Z",
+      "description": "A strong, hard magnetic silvery-gray metal."
+    },
+    {
+      "id": 3,
+      "name": "Copper",
+      "type": "resource",
+      "price": "15",
+      "lastModified": "2024-11-04T14:18:56Z",
+      "description": "A red-brown metal, the chemical element of atomic number 29."
+    },
+    {
+      "id": 4,
+      "name": "Gold",
+      "type": "resource",
+      "price": "30",
+      "lastModified": "2024-10-28T07:03:45Z",
+      "description": "A yellow precious metal, the chemical element of atomic number 79."
+    },
+    {
+      "id": 5,
+      "name": "Diamond",
+      "type": "resource",
+      "price": "50",
+      "lastModified": "2024-09-25T16:45:22Z",
+      "description": "A precious stone consisting of a clear and colorless crystalline form of pure carbon."
+    },
+    {
+      "id": 6,
+      "name": "Emerald",
+      "type": "resource",
+      "price": "42",
+      "lastModified": "2024-11-04T12:32:10Z",
+      "description": "A bright green precious stone consisting of a chromium-rich variety of beryl."
+    },
+    {
+      "id": 7,
+      "name": "Ruby",
+      "type": "resource",
+      "price": "38",
+      "lastModified": "2024-10-08T15:50:30Z",
+      "description": "A precious stone consisting of corundum in color varieties varying from deep crimson or purple to pale rose."
+    },
+    {
+      "id": 8,
+      "name": "Sapphire",
+      "type": "resource",
+      "price": "25",
+      "lastModified": "2024-10-15T18:20:56Z",
+      "description": "A transparent precious stone, typically blue, that is a variety of corundum."
+    },
+    {
+      "id": 9,
+      "name": "Amethyst",
+      "type": "resource",
+      "price": "22",
+      "lastModified": "2024-09-30T10:22:15Z",
+      "description": "A precious stone consisting of a violet or purple variety of quartz."
+    },
+    {
+      "id": 10,
+      "name": "Topaz",
+      "type": "resource",
+      "price": "18",
+      "lastModified": "2024-11-02T09:32:12Z",
+      "description": "A precious stone, typically colorless, yellow, or pale blue, consisting of a fluorine-containing aluminum silicate."
+    },
+    {
+      "id": 11,
+      "name": "Safety Helmet",
+      "type": "safetyGear",
+      "price": "20",
+      "lastModified": "2024-09-27T14:52:01Z",
+      "description": "A helmet worn to protect the head from injuries."
+    },
+    {
+      "id": 12,
+      "name": "Safety Glasses",
+      "type": "safetyGear",
+      "price": "15",
+      "lastModified": "2024-10-29T13:15:23Z",
+      "description": "Glasses worn to protect the eyes from injuries."
+    },
+    {
+      "id": 13,
+      "name": "Safety Glasses",
+      "type": "safetyGear",
+      "price": "17",
+      "lastModified": "2024-10-02T11:45:34Z",
+      "description": "Glasses worn to protect the eyes from injuries."
+    },
+    {
+      "id": 14,
+      "name": "Safety Gloves",
+      "type": "safetyGear",
+      "price": "9",
+      "lastModified": "2024-10-10T14:10:42Z",
+      "description": "Gloves worn to protect the hands from injuries."
+    },
+    {
+      "id": 15,
+      "name": "Safety Boots",
+      "type": "safetyGear",
+      "price": "28",
+      "lastModified": "2024-10-22T12:22:48Z",
+      "description": "Boots worn to protect the feet from injuries."
+    },
+    {
+      "id": 16,
+      "name": "Axe",
+      "type": "safetyGear",
+      "price": "35",
+      "lastModified": "2024-09-29T16:15:35Z",
+      "description": "A tool typically used for chopping wood."
+    },
+    {
+      "id": 17,
+      "name": "Pickaxe",
+      "type": "safetyGear",
+      "price": "40",
+      "lastModified": "2024-10-04T08:10:13Z",
+      "description": "A tool used for breaking up hard ground or rock."
+    },
+    {
+      "id": 18,
+      "name": "Shovel",
+      "type": "safetyGear",
+      "price": "12",
+      "lastModified": "2024-11-01T15:30:25Z",
+      "description": "A tool used for digging or moving loose, granular materials."
+    },
+    {
+      "id": 19,
+      "name": "Drill",
+      "type": "safetyGear",
+      "price": "60",
+      "lastModified": "2024-10-24T17:12:45Z",
+      "description": "A tool used for making holes in hard materials."
+    },
+    {
+      "id": 20,
+      "name": "Hammer",
+      "type": "safetyGear",
+      "price": "18",
+      "lastModified": "2024-09-21T11:55:10Z",
+      "description": "A tool with a heavy metal head used for breaking things and driving in nails."
+    },
+    {
+      "id": 21,
+      "name": "Screwdriver",
+      "type": "safetyGear",
+      "price": "14",
+      "lastModified": "2024-10-19T19:27:09Z",
+      "description": "A tool used for turning screws."
+    }
+  ]
+}
